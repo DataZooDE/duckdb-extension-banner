@@ -50,7 +50,7 @@ if(DATAZOO_BANNER_TELEMETRY)
         "$<${_datazoo_banner_has_telemetry}:DATAZOO_BANNER_TELEMETRY>")
     if(DATAZOO_BANNER_TELEMETRY_INCLUDE_DIR)
         target_include_directories(datazoo_banner INTERFACE
-            "$<${_datazoo_banner_has_telemetry}:${DATAZOO_BANNER_TELEMETRY_INCLUDE_DIR}>")
+            "$<BUILD_INTERFACE:$<${_datazoo_banner_has_telemetry}:${DATAZOO_BANNER_TELEMETRY_INCLUDE_DIR}>>")
     endif()
 endif()
 
